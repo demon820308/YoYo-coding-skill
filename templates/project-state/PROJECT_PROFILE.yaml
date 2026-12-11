@@ -1,14 +1,14 @@
-# 仅记录已确认的项目事实；未知使用 unknown，不猜测。
+# 仅记录已确认的项目事实；未知使用 "unknown"，不猜测。
 profile_version: 2
 project:
   name: ""
   purpose: ""
-  lifecycle_stage: "unknown" # prototype | active | maintenance | sunset
+  lifecycle_stage: "unknown" # new | prototype | active | maintenance | sunset
   primary_mode: "unknown" # NEW_PROJECT | PROJECT_TAKEOVER | SECONDARY_DEVELOPMENT | REFACTORING | MAINTENANCE | MIGRATION
   secondary_modes: []
   risk_level: "unknown" # R0 | R1 | R2 | R3
-  critical_data: unknown
-  production_environment: unknown
+  critical_data: "unknown"
+  production_environment: "unknown"
 technology:
   languages: []
   frameworks: []
@@ -31,5 +31,5 @@ governance:
     - irreversible_migrations
     - credential_or_permission_changes
   rollback_strategy: "unknown"
-  specifications: [] # 记录规范名称、版本、adopted/partial/N/A 和原因
+  specifications: [] # 记录规范名称、版本、adopted/partial/N/A 和原因；示例: [{ name: "软件工程规范-通用复用版-增强版", version: "enhanced", status: "adopted", reason: "通用工程开发必选" }]
   notes: []

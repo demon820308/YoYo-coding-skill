@@ -28,3 +28,14 @@
 ## 后续路由
 
 接管完成后按用户选择进入 SECONDARY_DEVELOPMENT、REFACTORING、MAINTENANCE 或 MIGRATION；保留接管报告，不重新做无差别盘点。
+
+## 关联评估方法与检查清单（按需只读）
+
+- 项目盘点与来源标记：`assessment/project-discovery.md`
+- 架构与调用链评估：`assessment/architecture-assessment.md`
+- 代码质量评估：`assessment/code-quality-assessment.md`
+- 安全与敏感路径评估：`assessment/security-assessment.md`
+- 技术债登记：`assessment/technical-debt.md`
+- 接管初始化检查：`checklists/initialization.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 报告与档案模板：`templates/PROJECT_ASSESSMENT.md`、`templates/RISK_REGISTER.md`、`templates/project-state/`

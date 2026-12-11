@@ -24,3 +24,10 @@
 ## 切换规则
 
 若必须先改变内部结构才能安全实现，将前置 REFACTORING 单独计划和验收；若需求涉及平台/数据/运行环境替换，转 MIGRATION。
+
+## 关联检查清单与模板
+
+- 开发变更与铁律核对：`checklists/development.md`
+- 测试与回归验证：`checklists/testing.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 工作单与交付模板（非 Fast Path 任务）：`templates/TASK.md`、`templates/DELIVERY_REPORT.md`

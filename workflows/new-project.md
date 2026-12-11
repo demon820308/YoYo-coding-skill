@@ -13,7 +13,7 @@
 5. 若为 Windows/macOS/Linux 桌面跨端项目，按三端规范定版平台抽象、平台差异和构建矩阵；涉及 UI 时按 UI 规范确定界面结构和设计方向。
 6. 建立仓库、依赖锁定、环境配置、格式化/Lint、测试和启动说明。
 7. 先实现最小可运行垂直切片，再按需求扩展。
-8. 建立 `.yoyo/` 项目档案；仅记录已确认事实，未知项标记 unknown。
+8. 从 `templates/project-state/` 按需复制模板建立 `.yoyo/` 项目档案；仅记录已确认事实，未知项标记 `"unknown"`。
 9. 执行适用构建、测试、启动和验收，交付结果。
 
 ## 退出条件
@@ -26,3 +26,10 @@
 ## 禁止
 
 未经确认堆砌复杂架构；无理由提前拆微服务/引入多 Agent；提交真实密钥；骨架未定版就持续堆业务代码。
+
+## 关联检查清单与模板
+
+- 初始化门禁：`checklists/initialization.md`
+- 测试与基线验证：`checklists/testing.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 档案与报告模板：`templates/project-state/`、`templates/TASK.md`（中大型任务）、`templates/DELIVERY_REPORT.md`

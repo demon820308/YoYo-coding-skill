@@ -24,3 +24,10 @@
 ## 禁止
 
 未备份执行破坏性迁移；未校验删除源数据；把脚本退出码等同于数据正确；未授权切换生产流量或修改生产配置。
+
+## 关联检查清单与模板
+
+- 发布与迁移门禁：`checklists/release.md`
+- 样本验证与回归测试：`checklists/testing.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 风险与交付模板：`templates/TASK.md`、`templates/RISK_REGISTER.md`、`templates/DELIVERY_REPORT.md`

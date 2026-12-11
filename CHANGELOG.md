@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.1 (2026-12-11)
+
+- 消除孤岛文件：在 `SKILL.md` 与六个 `workflows/*.md` 中显式挂载 `assessment/*`、`checklists/*`、`core/quality-gates.md`、`templates/project-state/` 及输出模板。
+- 修复交叉引用断链：`checklists/development.md` 与 `checklists/refactoring.md` 的旧章节引用修正为 `SKILL.md §3`；`references/README.md` 修正为“以上五份”并补充《项目实施与持续验收规范》外部来源文件名映射。
+- `core/specification-dispatch.md` 新增 5 份规范的高频场景章节/行段路由索引、700/1200 行文件与 100/300 行函数柔性体积约束（同步加入 `checklists/development.md`、`checklists/refactoring.md`），以及 UI 规范方案 A 适配覆盖条款（保持 `references/UI 设计质量与反模板化规范.md` 原文不变，例外映射至 `.yoyo/EXCEPTIONS.md`）。
+- 优化运行效率与触发：`SKILL.md` 补充轻任务快速通道（Fast Path）边界、优化 frontmatter `description` 触发词，并将 `core/workspace-scope.md` 移出常规任务每次必读路径。
+- 修补 `templates/project-state/PROJECT_PROFILE.yaml` Schema（`lifecycle_stage` 补 `new`、统一 `"unknown"` 引号、补充 `specifications` 示例）。
+- 移除开发过程文档 `DESIGN_REVIEW.md` 与重复说明 `USAGE.md`（核心用法并入 `README.md`），新增零依赖静态自检与打包脚本 `scripts/validate.py`。
+
 ## 1.5.0
 
 - 明确 YoYo 仅为当前项目工作区级 Skill，禁止全局安装。

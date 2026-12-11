@@ -14,7 +14,7 @@ YoYo 仅在安装它的当前项目工作区生效。项目 A 的 Skill、项目
 | Codex | `.agents/skills/yoyo/` | `.agents/skills/yoyo/SKILL.md` |
 | 其他平台 | 仅使用经官方文档确认的项目级目录 | 不确定时先询问，不猜测 |
 
-不得安装到用户级或系统级位置。具体平台说明见 `install/`。
+不得安装到用户级或系统级位置。具体平台说明见 `install/CLAUDE_CODE.md`、`install/CODEX.md`、`install/OTHER_AGENTS.md`。
 
 ## 3. 工作区根目录
 

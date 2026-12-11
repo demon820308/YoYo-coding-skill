@@ -26,3 +26,10 @@ Bug、故障、稳定性问题、兼容性修复或常规依赖维护。若用�
 ## 退出条件
 
 根因有证据或未知原因已明确标注；修复目标验证完成；残余风险、未验证项和恢复方式已交付。
+
+## 关联检查清单与模板
+
+- 开发变更与铁律核对：`checklists/development.md`
+- 复现与回归验证：`checklists/testing.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 工作单与交付模板（非 Fast Path 任务）：`templates/TASK.md`、`templates/DELIVERY_REPORT.md`

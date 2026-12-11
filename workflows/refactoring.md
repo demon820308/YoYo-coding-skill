@@ -23,3 +23,10 @@
 ## 禁止
 
 没有行为基线就大规模替换核心模块；以“更漂亮”作为唯一验收；把功能开发混进重构；无恢复路径替换关键数据层或核心框架。
+
+## 关联检查清单与模板
+
+- 重构边界与铁律核对：`checklists/refactoring.md`
+- 特征测试与回归验证：`checklists/testing.md`
+- 质量门禁与证据等级：`core/quality-gates.md`
+- 工作单与交付模板：`templates/TASK.md`、`templates/DELIVERY_REPORT.md`

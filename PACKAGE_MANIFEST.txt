@@ -1,8 +1,6 @@
 CHANGELOG.md
-DESIGN_REVIEW.md
 README.md
 SKILL.md
-USAGE.md
 VERSION
 assessment/architecture-assessment.md
 assessment/code-quality-assessment.md
@@ -28,6 +26,7 @@ references/三端规范-通用复用版-V1.1-修订稿.md
 references/软件工程规范-通用复用版-增强版.md
 references/项目启动规范.md
 references/项目实施与持续验收规范-通用复用版-V1.0.md
+scripts/validate.py
 templates/DELIVERY_REPORT.md
 templates/PROJECT_ASSESSMENT.md
 templates/RISK_REGISTER.md

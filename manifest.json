@@ -1,6 +1,6 @@
 {
   "package": "yoyo",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "audience": "个人开发者及其AI Agent",
   "scope": "project-workspace-only",
   "entrypoint": "SKILL.md",
