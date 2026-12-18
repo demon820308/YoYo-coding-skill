@@ -1,6 +1,6 @@
-# YoYo V1.5.1 使用手册
+# YoYo V1.5.2 使用手册
 
-> 面向个人开发者。本文说明如何在 Claude Code、Codex 等支持项目级 Skill 的 Agent 中安装和使用 YoYo。  
+> 面向个人开发者。本文说明如何在 Antigravity、Claude Code、Codex 等支持项目级 Skill 的 Agent 中安装和使用 YoYo。  
 > YoYo 是项目工作区级的软件工程治理 Skill，不是独立开发工具，也不是操作系统安全沙箱。
 
 ## 1. YoYo 是做什么的
@@ -22,11 +22,27 @@ YoYo 统一覆盖六类工作：
 
 ## 2. 安装前准备
 
-1. 下载并解压 `YoYo-coding-skill-v1.5.1.zip`。
+1. 下载并解压 `YoYo-coding-skill-v1.5.2.zip`。
 2. 解压后应看到一个名为 `yoyo` 的完整目录，目录内包含 `SKILL.md`、`core/`、`workflows/`、`assessment/`、`checklists/`、`references/`、`templates/`、`scripts/` 等内容。
-3. 选择一个具体项目作为安装位置。YoYo 默认按项目工作区使用，不建议安装到用户全局 Skill 目录。
+3. 选择一个具体项目作为安装位置。YoYo 默认按项目工作区使用，禁止安装到用户全局 Skill 目录。
 4. 如果目标位置已经存在 `yoyo` 目录，不要直接覆盖。先备份并比较差异，避免覆盖你自己修改过的内容。
 5. 可在 `yoyo/` 目录运行 `python scripts/validate.py`，确认包结构零孤岛、零断链。
+
+### 2.1 选择激活模式与一键安装（V1.5.2 新增）
+
+安装时可在两种激活模式中二选一：
+- **按需加载（`on-demand`）**：仅安装项目级 Skill 目录，不改动仓库根目录；适合偶尔触发或不想在开源/多人仓根目录新增规则文件的场景。
+- **常驻规则（`always-on`，推荐个人主力项目）**：安装 Skill 本体 + 在仓库根目录写入/追加短指针（Antigravity/Codex 为 `AGENTS.md`，Claude Code 为 `CLAUDE.md`，不复制全文、不覆盖已有内容）+ 初始化 `.yoyo/AGENT_RULES.md`，防止被全局常驻规则跳过。
+
+可使用内置零依赖脚本交互式安装（也可传入命令行参数）：
+
+```powershell
+python yoyo/scripts/install.py
+# 或非交互示例：
+python yoyo/scripts/install.py --target D:\Dev\MyProject --platform antigravity --mode always-on
+```
+
+支持 `--local-only`（写入 `.git/info/exclude` 仅本地生效）与 `--dry-run`（预览不落盘）。若偏好手工安装，可按下面第 3–4 节操作。
 
 ## 3. 安装到 Claude Code
 
@@ -71,9 +87,9 @@ if (Test-Path $target) {
 
 也可以直接描述任务，让 Claude Code 根据 Skill 描述判断是否调用；首次使用建议显式调用，便于确认加载情况。
 
-## 4. 安装到 Codex
+## 4. 安装到 Codex / Antigravity
 
-将完整 `yoyo` 文件夹复制到项目根目录下：
+将完整 `yoyo` 文件夹复制到项目根目录下（Codex 与 Antigravity 均使用 `.agents/skills/yoyo/`）：
 
 ```text
 D:\Dev\MyProject\.agents\skills\yoyo\
@@ -100,7 +116,7 @@ if (Test-Path $target) {
 }
 ```
 
-在 Codex 中可以通过 `$yoyo` 显式调用，或使用 `/skills` 查看可用 Skill 并选择 YoYo。若刚复制完成后未识别，可重新打开项目会话，再检查目录层级和 `SKILL.md` 是否存在。
+在 Codex 中可以通过 `$yoyo` 显式调用，或使用 `/skills` 查看可用 Skill 并选择 YoYo；在 Antigravity 中可直接描述任务触发，或在根目录 `AGENTS.md` 中使用常驻短指针自动拉起（详见 `install/ANTIGRAVITY.md`）。若刚复制完成后未识别，可重新打开项目会话，再检查目录层级和 `SKILL.md` 是否存在。
 
 ## 5. 第一次使用：先做项目接管，不要直接改代码
 
@@ -243,7 +259,8 @@ if (Test-Path $target) {
 ```text
 MyProject/
 ├─ .claude/skills/yoyo/    # Claude Code 的 YoYo Skill（如使用 Claude Code）
-├─ .agents/skills/yoyo/    # Codex 的 YoYo Skill（如使用 Codex）
+├─ .agents/skills/yoyo/    # Codex / Antigravity 的 YoYo Skill（如使用 Codex/Antigravity）
+├─ AGENTS.md / CLAUDE.md   # 可选：常驻规则模式下的根目录短指针（仅约 10 行）
 ├─ .yoyo/                  # 当前项目的治理档案
 ├─ src/
 ├─ tests/
@@ -329,7 +346,7 @@ YoYo 包含若干专业参考规范。它们不是每个任务都要全部加载
 
 ### Q1：YoYo 是不是要全局安装？
 
-不是。YoYo 的设计目标是项目工作区级使用。Claude Code 放在项目的 `.claude/skills/yoyo/`，Codex 放在项目的 `.agents/skills/yoyo/`。
+不是。YoYo 的设计目标是项目工作区级使用。Claude Code 放在项目的 `.claude/skills/yoyo/`，Codex / Antigravity 放在项目的 `.agents/skills/yoyo/`。
 
 ### Q2：一个项目需要安装六个 Skill 吗？
 
@@ -358,6 +375,10 @@ YoYo 包含若干专业参考规范。它们不是每个任务都要全部加载
 ### Q8：可以让它直接开发吗？
 
 可以，但建议先明确任务边界、验收标准和授权范围。对影响面大或有不可逆风险的任务，先分析和确认，再实施。
+
+### Q9：装了 YoYo 但 Agent 还是跳过它怎么办？
+
+多数情况是因为平台对 Skill 采用按需加载，而你全局启用了其他常驻规则（如 `ponytail`）。使用 `python yoyo/scripts/install.py --mode always-on`（或按 `install/ANTIGRAVITY.md` / `CODEX.md` / `CLAUDE_CODE.md` 手动在仓库根目录 `AGENTS.md` / `CLAUDE.md` 追加短指针）即可让 YoYo 在当前仓库稳定生效。
 
 ## 13. 推荐的日常调用模板
 
