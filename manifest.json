@@ -1,11 +1,12 @@
 {
   "package": "yoyo",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "audience": "个人开发者及其AI Agent",
   "scope": "project-workspace-only",
   "entrypoint": "SKILL.md",
   "global_install_allowed": false,
   "project_install_targets": {
+    "antigravity": ".agents/skills/yoyo",
     "claude_code": ".claude/skills/yoyo",
     "codex": ".agents/skills/yoyo",
     "other": "officially_verified_project_scope_only"

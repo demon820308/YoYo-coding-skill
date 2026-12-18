@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2 (2026-12-18)
+
+- 新增安装/首次初始化时的激活模式二选一机制（`on-demand` 按需加载 vs `always-on` 常驻根目录短指针），解决在已配置全局常驻规则（如 `ponytail`）的环境下 YoYo Skill 易被跳过的问题（更新 `SKILL.md §8`、`core/workspace-scope.md`、`install/CODEX.md`、`install/CLAUDE_CODE.md`）。
+- 新增 Antigravity 项目级安装说明 `install/ANTIGRAVITY.md`（同步登记至 `manifest.json`、`README.md` 与 `PACKAGE_MANIFEST.txt`）。
+- 新增零依赖可选本地安装脚本 `scripts/install.py`，支持交互式及命令行安装、防全局安装护栏、已有 `AGENTS.md`/`CLAUDE.md` 幂等追加、保留已有 `.yoyo/AGENT_RULES.md`（并避免 `.yoyo/PROJECT_RULES.md` 死链）以及可选 `.git/info/exclude` 仅本地生效模式。
+
 ## 1.5.1 (2026-12-11)
 
 - 消除孤岛文件：在 `SKILL.md` 与六个 `workflows/*.md` 中显式挂载 `assessment/*`、`checklists/*`、`core/quality-gates.md`、`templates/project-state/` 及输出模板。

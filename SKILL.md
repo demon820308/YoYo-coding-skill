@@ -124,7 +124,7 @@ YoYo 是**当前项目工作区级**的工程治理入口，面向个人开发�
 
 ## 8. 项目规则与平台规则桥接
 
-`.yoyo/AGENT_RULES.md` 是 Agent 规则唯一事实源。若平台自动读取仓库根目录的 `AGENTS.md`、`CLAUDE.md` 等文件，则在对应平台文件中建立短指针，指向 `.yoyo/AGENT_RULES.md` 和 `.yoyo/PROJECT_RULES.md`；不复制全文，不覆盖用户已有内容。只有平台确实无法读取指针时，才按平台能力采用明确的本体落位方案，并记录事实源位置。
+`.yoyo/AGENT_RULES.md` 是 Agent 规则唯一事实源。安装或首次初始化时，先让用户选择**按需加载**（仅装 Skill，不改根目录）或**常驻规则**（在平台自动读取的根目录 `AGENTS.md`/`CLAUDE.md` 中写入短指针，指向本项目 `SKILL.md` 与 `.yoyo/AGENT_RULES.md`，不复制全文、不覆盖已有内容，详见 `core/workspace-scope.md`）。只有平台确实无法读取指针时，才按平台能力采用明确的本体落位方案，并记录事实源位置。
 
 平台读取文件名和 Skill 发现路径必须按 `install/` 中的适配说明核对。不得假设所有 Agent 平台都自动读取同一文件。
 

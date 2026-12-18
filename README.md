@@ -1,6 +1,6 @@
 # YoYo｜项目级工程治理 Skill
 
-版本：**1.5.1**  
+版本：**1.5.2**  
 定位：**仅当前项目工作区生效，不做全局安装**  
 受众：个人开发者及其 AI Agent
 
@@ -12,10 +12,12 @@ YoYo 是当前项目唯一的工程治理 Skill 入口，内部包含六种工�
 
 ## 安装
 
-按 Agent 平台选择 `install/` 中的说明：
-- Claude Code：`.claude/skills/yoyo/`（见 `install/CLAUDE_CODE.md`）
-- Codex：`.agents/skills/yoyo/`（见 `install/CODEX.md`）
+按 Agent 平台选择 `install/` 中的说明（安装时可二选一：**按需加载**仅装 Skill，或**常驻规则**额外写入根目录短指针防被全局规则跳过）：
+- Antigravity：`.agents/skills/yoyo/` + 可选根目录 `AGENTS.md`（见 `install/ANTIGRAVITY.md`）
+- Claude Code：`.claude/skills/yoyo/` + 可选根目录 `CLAUDE.md`（见 `install/CLAUDE_CODE.md`）
+- Codex：`.agents/skills/yoyo/` + 可选根目录 `AGENTS.md`（见 `install/CODEX.md`）
 - 其他平台：必须先确认官方支持的项目级发现目录；不猜路径（见 `install/OTHER_AGENTS.md`）。
+- 本地一键安装（可选）：运行 `python scripts/install.py`（支持交互式选择平台与激活模式，也支持 `--target / --platform / --mode / --local-only / --dry-run`）。
 
 **禁止全局安装**：不放入 `~/.claude/skills/`、`~/.agents/skills/` 或系统级目录。
 
@@ -57,6 +59,7 @@ YoYo 是当前项目唯一的工程治理 Skill 入口，内部包含六种工�
 - `references/`：选定的原始规范，按需读取。
 - `templates/project-state/`：复制到项目 `.yoyo/` 的档案模板。
 - `templates/`：任务、评估、风险和交付模板。
+- `scripts/install.py`：无依赖可选本地安装脚本（交互式选择平台与按需/常驻激活模式）。
 - `scripts/validate.py`：无依赖静态自检脚本（支持 `--pack` 打包发布包）。
 
 ## 关键提醒与使用示例
