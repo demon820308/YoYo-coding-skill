@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.4 (2026-12-19)
+
+- 消除「禁止提交 Agent 工具目录（如 `.claude/`、`.cursor/`）」规则与 `core/workspace-scope.md` 中 YoYo 项目级安装目录可选提交 Git 的表述冲突：在 `SKILL.md §12`、`checklists/development.md` 与 `templates/project-state/AGENT_RULES.md` 补充“已确认提交的 YoYo 安装目录除外”。
+
 ## 1.5.3 (2026-12-19)
 
 - 吸收通用工程纪律（参考 `storytold/filmcraft`，保持技术栈无关、不改动 `references/` 原文）：
