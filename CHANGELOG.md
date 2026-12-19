@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.3 (2026-12-19)
+
+- 吸收通用工程纪律（参考 `storytold/filmcraft`，保持技术栈无关、不改动 `references/` 原文）：
+  - `SKILL.md §12` 与 `templates/project-state/AGENT_RULES.md` 新增止损与防作弊约束：两败即停、禁静音过检、禁占位报成功、禁提交 Agent 工具目录或使用 `--no-verify`，并补充多 Agent 隔离约定。
+  - `core/quality-gates.md` 与 `templates/DELIVERY_REPORT.md` 新增诚实进度标尺：区分「功能存在（广度）」与「真实可用（实测）」，要求标注 `实测` / `估算`。
+  - `checklists/development.md` 新增防作弊核对与「边界、失败与可观测性」章节（严格非零退出、只读命令无副作用、日志轮转与脱敏、可选 i18n 外置化与回退校验）。
+  - `checklists/testing.md` 补充行为/关系断言、bug 修复回归测试与恶意输入回归集、显式 `SKIPPED` 与 CI 禁静默跳过、性能对比同构建配置基准及轻量 `scripts/check-*.py` 检查。
+  - `checklists/release.md` 补充版本单一真相源、已发布版本不可变、发布前预检与校验和（如 `SHA256SUMS`）及可选签名缺失显式告警。
+  - `workflows/new-project.md` 推荐零依赖 `scripts/check-*.py`（或原生任务）守卫边界，并注明复杂交互项目可选 Engine-First / 无头命令层。
+  - `templates/project-state/PROJECT_RULES.md` 新增「改动范围 → 精确验证命令」映射表与高危能力白名单槽位；`templates/project-state/ARCHITECTURE.md` 新增审阅/更新时间戳与可执行检查说明。
+
 ## 1.5.2 (2026-12-18)
 
 - 新增安装/首次初始化时的激活模式二选一机制（`on-demand` 按需加载 vs `always-on` 常驻根目录短指针），解决在已配置全局常驻规则（如 `ponytail`）的环境下 YoYo Skill 易被跳过的问题（更新 `SKILL.md §8`、`core/workspace-scope.md`、`install/CODEX.md`、`install/CLAUDE_CODE.md`）。
