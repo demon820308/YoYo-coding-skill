@@ -37,7 +37,7 @@ SEC_RE = re.compile(r"SKILL\.md\s*§(\d+(?:\.\d+)?)")
 def list_actual_files() -> set[str]:
     files = set()
     for p in ROOT.rglob("*"):
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+        if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts and p.suffix != ".pyc":
             files.add(p.relative_to(ROOT).as_posix())
     return files
 
